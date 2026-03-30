@@ -1,0 +1,39 @@
+services:
+  frontend-not-working:
+    build:
+      context: ./frontend
+    container_name: poc-frontend-not-working
+    ports:
+      - "8443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - backend
+    networks:
+      - poc-net
+
+  frontend-working:
+    build:
+      context: ./frontend
+    container_name: poc-frontend-working
+    environment:
+      - APPLY_FIX=true
+    ports:
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - backend
+    networks:
+      - poc-net
+
+  backend:
+    build:
+      context: ./backend
+    container_name: poc-backend
+    networks:
+      - poc-net
+
+networks:
+  poc-net:
+    driver: bridge
