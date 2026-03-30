@@ -58,17 +58,10 @@ Expected response:
 ## Changes
 
 Both services build from the same `frontend/` image.  
-`frontend-working` sets `APPLY_FIX=true` — `start.sh` patches the configs at container startup:
+`frontend-working` sets `APPLY_FIX=true` — `start.sh` patches the config at container startup:
 
 **`frontend/haproxy.cfg`**
 ```diff
 - option httpclose
 + option http-server-close
-```
-
-**`frontend/sites-enabled/static.example.local.conf`**
-```diff
-  location / {
-    proxy_pass            http://php;
-+   proxy_http_version    1.1;
 ```
